@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>AntPixel — Clear the Image</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">🐜</span>
+        <div>
+          <h1 id="level-title">Level 1: Heart</h1>
+          <div class="progress-wrap">
+            <div class="progress-bar"><div id="progress-fill"></div></div>
+            <span id="progress-text">0 / 0</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="btn-speed" class="icon-btn" title="Toggle Speed (1x / 2x)">1x</button>
+        <button id="btn-sound" class="icon-btn" title="Toggle Sound">🔊</button>
+        <button id="btn-restart" class="icon-btn" title="Restart Level">↺</button>
+        <button id="btn-levels" class="pill-btn">Levels</button>
+      </div>
+    </header>
+
+    <main class="stage">
+      <canvas id="game-canvas"></canvas>
+      <div id="hint-banner" class="hint-banner hidden"></div>
+    </main>
+
+    <section class="tray-area">
+      <div class="slots-label">Active Boxes <span id="slots-count">(0/5)</span></div>
+      <div id="active-slots" class="active-slots"></div>
+
+      <div class="stream-header">
+        <span>Box Stream</span>
+        <span class="stream-sub">Tap a front box to deploy ants</span>
+      </div>
+      <div id="box-stream" class="box-stream"></div>
+    </section>
+  </div>
+
+  <!-- Level Select Modal -->
+  <div id="level-modal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>Select Level</h2>
+        <button id="btn-close-levels" class="icon-btn">✕</button>
+      </div>
+      <div id="level-grid" class="level-grid"></div>
+    </div>
+  </div>
+
+  <!-- Win / Stuck Overlay -->
+  <div id="end-modal" class="modal hidden">
+    <div class="modal-card center">
+      <div id="end-emoji" class="end-emoji">🎉</div>
+      <h2 id="end-title">Image Cleared!</h2>
+      <p id="end-subtitle">All pixels carried away by your ants.</p>
+      <div class="modal-actions">
+        <button id="btn-end-retry" class="pill-btn secondary">Replay</button>
+        <button id="btn-end-next" class="pill-btn primary">Next Level →</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="src/game.js"></script>
+</body>
+</html>
