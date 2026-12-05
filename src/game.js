@@ -667,4 +667,7 @@ class AntGame {
 
 window.addEventListener('DOMContentLoaded', () => {
   new AntGame();
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/sw.js').catch(() => {});
+  }
 });
