@@ -1,0 +1,23 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger pi-deploy
+        env:
+          GH_TOKEN: ${{ secrets.PI_DEPLOY_TOKEN }}
+        run: |
+          if [ -z "${GH_TOKEN}" ]; then
+            echo "::error::PI_DEPLOY_TOKEN secret is not set on this repository."
+            exit 1
+          fi
+          gh api repos/FrenchCommando/pi-deploy/dispatches \
+            -f event_type=deploy \
+            -F client_payload[app]=ant-game \
+            -F client_payload[sha]="${{ github.sha }}"
